@@ -1,0 +1,111 @@
+[gd_scene load_steps=16 format=3 uid="uid://cn3fiq0cuegsk"]
+
+[ext_resource type="Texture2D" uid="uid://bw4p65twqruix" path="res://Assets/Characters/Enemies and NPC/Bettle/spritesheet.png" id="1_flvu2"]
+[ext_resource type="Script" path="res://Enemies/bettle.gd" id="1_trlfx"]
+[ext_resource type="Texture2D" uid="uid://bhrmtpyxu0q6x" path="res://Assets/Props Items and VFX/enemy-death 2/spritesheet.png" id="2_ph7cx"]
+[ext_resource type="PackedScene" uid="uid://dd3rumwy6yimq" path="res://Efeitos/flash_sprite.tscn" id="3_w7yl2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n5kg"]
+atlas = ExtResource("2_ph7cx")
+region = Rect2(0, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_koyo5"]
+atlas = ExtResource("2_ph7cx")
+region = Rect2(28, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xftov"]
+atlas = ExtResource("2_ph7cx")
+region = Rect2(56, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlkg2"]
+atlas = ExtResource("2_ph7cx")
+region = Rect2(84, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g003m"]
+atlas = ExtResource("2_ph7cx")
+region = Rect2(50, 0, 5, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42215"]
+atlas = ExtResource("1_flvu2")
+region = Rect2(0, 0, 36, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_movsi"]
+atlas = ExtResource("1_flvu2")
+region = Rect2(36, 0, 36, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ngfh"]
+atlas = ExtResource("1_flvu2")
+region = Rect2(72, 0, 36, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wr1q7"]
+atlas = ExtResource("1_flvu2")
+region = Rect2(108, 0, 36, 39)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mancf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n5kg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_koyo5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xftov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlkg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g003m")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42215")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_movsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ngfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wr1q7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tlrdv"]
+
+[node name="Bettle" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_trlfx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mancf")
+animation = &"death"
+autoplay = "default"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_tlrdv")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 9
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_tlrdv")
+
+[node name="FlashSprite" parent="." instance=ExtResource("3_w7yl2")]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

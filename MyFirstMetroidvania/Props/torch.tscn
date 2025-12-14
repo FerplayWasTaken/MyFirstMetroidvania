@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://by48af1bv5cdg"]
+
+[ext_resource type="Texture2D" uid="uid://e7hlpkhiv3tt" path="res://Assets/Environments/SunnyLand/Layers/tileset.png" id="1_02h7d"]
+[ext_resource type="Texture2D" uid="uid://c8xlky2h0ynrv" path="res://Assets/Effects/WhiteGlow.png" id="2_6oyy6"]
+
+[node name="Torch" type="Node2D"]
+
+[node name="Tileset" type="Sprite2D" parent="."]
+texture = ExtResource("1_02h7d")
+region_enabled = true
+region_rect = Rect2(272, 320, 16, 16)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.784314, 0.690196, 1)
+texture = ExtResource("2_6oyy6")
+texture_scale = 0.8

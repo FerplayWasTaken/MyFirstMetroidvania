@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://b2jvej0k6gxa"]
+
+[ext_resource type="Script" path="res://Enemies/bat.gd" id="1_82yce"]
+[ext_resource type="Texture2D" uid="uid://u2lvf7uk1nut" path="res://Assets/Characters/Enemies and NPC/bat/bat-sheet.png" id="2_ex5x2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfdjy"]
+atlas = ExtResource("2_ex5x2")
+region = Rect2(0, 0, 53, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8l4v"]
+atlas = ExtResource("2_ex5x2")
+region = Rect2(53, 0, 53, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0bx0"]
+atlas = ExtResource("2_ex5x2")
+region = Rect2(106, 0, 53, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mancf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfdjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8l4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0bx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8l4v")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tlrdv"]
+
+[node name="Bat" type="CharacterBody2D"]
+script = ExtResource("1_82yce")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mancf")
+autoplay = "default"
+frame_progress = 0.418075
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_tlrdv")

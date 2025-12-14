@@ -1,0 +1,240 @@
+[gd_scene load_steps=25 format=3 uid="uid://b5jna1nucov1t"]
+
+[ext_resource type="Texture2D" uid="uid://jlsaqi5ur5y4" path="res://Assets/Characters/Enemies and NPC/Slimer/Spritesheets/slimer-idle.png" id="1_a28db"]
+[ext_resource type="Script" path="res://Enemies/slime_boss.gd" id="1_piale"]
+[ext_resource type="Texture2D" uid="uid://bwcopao8qeln0" path="res://Assets/Characters/Enemies and NPC/Slimer/Spritesheets/slimer.png" id="2_vcwbl"]
+[ext_resource type="PackedScene" uid="uid://dd3rumwy6yimq" path="res://Efeitos/flash_sprite.tscn" id="4_2rpq0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufc7e"]
+atlas = ExtResource("1_a28db")
+region = Rect2(0, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7csp8"]
+atlas = ExtResource("1_a28db")
+region = Rect2(41, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2aeqx"]
+atlas = ExtResource("1_a28db")
+region = Rect2(82, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfcy3"]
+atlas = ExtResource("1_a28db")
+region = Rect2(123, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ubwd"]
+atlas = ExtResource("1_a28db")
+region = Rect2(164, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kemfw"]
+atlas = ExtResource("1_a28db")
+region = Rect2(205, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrbl4"]
+atlas = ExtResource("1_a28db")
+region = Rect2(246, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jolac"]
+atlas = ExtResource("1_a28db")
+region = Rect2(287, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t00wf"]
+atlas = ExtResource("2_vcwbl")
+region = Rect2(0, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10dio"]
+atlas = ExtResource("2_vcwbl")
+region = Rect2(41, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t14su"]
+atlas = ExtResource("2_vcwbl")
+region = Rect2(82, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkmdq"]
+atlas = ExtResource("2_vcwbl")
+region = Rect2(123, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4302"]
+atlas = ExtResource("2_vcwbl")
+region = Rect2(164, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avh7n"]
+atlas = ExtResource("2_vcwbl")
+region = Rect2(205, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3n72g"]
+atlas = ExtResource("2_vcwbl")
+region = Rect2(246, 0, 41, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w72v3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufc7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7csp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2aeqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfcy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ubwd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kemfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrbl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jolac")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t00wf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10dio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t14su")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkmdq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4302")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avh7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n72g")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwoxe"]
+
+[sub_resource type="Animation" id="Animation_4stts"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_7u62a"]
+resource_name = "jumping"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.75), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 5), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"small_jump"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fj3up"]
+_data = {
+"RESET": SubResource("Animation_4stts"),
+"jumping": SubResource("Animation_7u62a")
+}
+
+[node name="SlimeBoss" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_piale")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 2)
+sprite_frames = SubResource("SpriteFrames_w72v3")
+autoplay = "default"
+frame_progress = 0.409119
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_hwoxe")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(0, 9)
+rotation = -1.57079
+target_position = Vector2(0, 15)
+collision_mask = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_fj3up")
+}
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 9
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_hwoxe")
+
+[node name="FlashSprite" parent="." instance=ExtResource("4_2rpq0")]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

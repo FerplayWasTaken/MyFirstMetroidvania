@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bw2uat4xtpqhh"]
+
+[ext_resource type="Texture2D" uid="uid://d2o1x2ivh4852" path="res://Assets/Environments/SunnyLand/Props/spikes-top.png" id="1_2k6bp"]
+[ext_resource type="Texture2D" uid="uid://b3jcb53jcrmhn" path="res://Assets/Environments/SunnyLand/Props/spikes.png" id="2_nxg6b"]
+
+[node name="Spike" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-7, 0)
+rotation = 3.14159
+texture = ExtResource("1_2k6bp")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(7, 0)
+rotation = 3.14159
+texture = ExtResource("1_2k6bp")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(0, -2)
+texture = ExtResource("2_nxg6b")

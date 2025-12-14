@@ -1,0 +1,98 @@
+[gd_scene load_steps=10 format=3 uid="uid://btwiolt6fn52c"]
+
+[ext_resource type="Script" path="res://UI/player_ui.gd" id="1_hnudv"]
+[ext_resource type="Texture2D" uid="uid://j2xe86oms545" path="res://Assets/Props Items and VFX/Sunnyland items/Spritesheets/gem.png" id="2_mgnk2"]
+[ext_resource type="FontFile" uid="uid://bnplpxvujita8" path="res://Fonts/Born2bSportyV2.ttf" id="3_gnre4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lnx7"]
+atlas = ExtResource("2_mgnk2")
+region = Rect2(0, 0, 15, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7qbd"]
+atlas = ExtResource("2_mgnk2")
+region = Rect2(15, 0, 15, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5a7x"]
+atlas = ExtResource("2_mgnk2")
+region = Rect2(30, 0, 15, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v05b"]
+atlas = ExtResource("2_mgnk2")
+region = Rect2(45, 0, 15, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fl5xx"]
+atlas = ExtResource("2_mgnk2")
+region = Rect2(60, 0, 15, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wpimi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lnx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7qbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5a7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v05b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fl5xx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="PlayerUI" type="CanvasLayer"]
+script = ExtResource("1_hnudv")
+
+[node name="Health" type="Node2D" parent="."]
+
+[node name="Hearts" type="Node2D" parent="Health"]
+
+[node name="Positions" type="Node2D" parent="Health"]
+
+[node name="Marker2D" type="Marker2D" parent="Health/Positions"]
+position = Vector2(64, 64)
+
+[node name="Marker2D2" type="Marker2D" parent="Health/Positions"]
+position = Vector2(128, 64)
+
+[node name="Marker2D3" type="Marker2D" parent="Health/Positions"]
+position = Vector2(192, 64)
+
+[node name="Marker2D4" type="Marker2D" parent="Health/Positions"]
+position = Vector2(256, 64)
+
+[node name="Marker2D5" type="Marker2D" parent="Health/Positions"]
+position = Vector2(320, 64)
+
+[node name="Marker2D6" type="Marker2D" parent="Health/Positions"]
+position = Vector2(384, 64)
+
+[node name="Marker2D7" type="Marker2D" parent="Health/Positions"]
+position = Vector2(384, 64)
+
+[node name="Points" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Points"]
+position = Vector2(1136, 61)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_wpimi")
+autoplay = "default"
+frame_progress = 0.767294
+
+[node name="Label" type="Label" parent="Points"]
+offset_left = 1185.0
+offset_top = 30.0
+offset_right = 1259.0
+offset_bottom = 94.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("3_gnre4")
+theme_override_font_sizes/font_size = 64
+text = "0"

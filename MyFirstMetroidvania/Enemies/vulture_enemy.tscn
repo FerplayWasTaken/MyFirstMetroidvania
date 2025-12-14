@@ -1,0 +1,102 @@
+[gd_scene load_steps=15 format=3 uid="uid://blqaje7jorr2w"]
+
+[ext_resource type="Texture2D" uid="uid://bw5kwb1g17ic4" path="res://Assets/Characters/Enemies and NPC/Vulture/spritesheets/vulture-idle.png" id="1_flp8t"]
+[ext_resource type="Texture2D" uid="uid://b8q3bcx2kio5y" path="res://Assets/Characters/Enemies and NPC/Vulture/spritesheets/vulture.png" id="1_h38ah"]
+[ext_resource type="Script" path="res://Enemies/vulture_enemy.gd" id="1_s7r5p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1mn83"]
+radius = 9.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbi3y"]
+atlas = ExtResource("1_h38ah")
+region = Rect2(0, 0, 39, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrsb3"]
+atlas = ExtResource("1_h38ah")
+region = Rect2(39, 0, 39, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtvpb"]
+atlas = ExtResource("1_h38ah")
+region = Rect2(78, 0, 39, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqtht"]
+atlas = ExtResource("1_h38ah")
+region = Rect2(117, 0, 39, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbvi0"]
+atlas = ExtResource("1_flp8t")
+region = Rect2(0, 0, 39, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqje6"]
+atlas = ExtResource("1_flp8t")
+region = Rect2(39, 0, 39, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw85n"]
+atlas = ExtResource("1_flp8t")
+region = Rect2(78, 0, 39, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jgc8"]
+atlas = ExtResource("1_flp8t")
+region = Rect2(117, 0, 39, 39)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k5gcx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbi3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrsb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtvpb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqtht")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbvi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqje6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw85n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jgc8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bjlbf"]
+radius = 104.0
+
+[node name="VultureEnemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_s7r5p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_1mn83")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_k5gcx")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.761491
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_bjlbf")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

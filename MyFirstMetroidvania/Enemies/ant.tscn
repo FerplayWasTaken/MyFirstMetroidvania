@@ -1,0 +1,142 @@
+[gd_scene load_steps=20 format=3 uid="uid://d1wdjmg2cq8bf"]
+
+[ext_resource type="Texture2D" uid="uid://c6beekuvt4uog" path="res://Assets/Characters/Enemies and NPC/ant/ant-sheet.png" id="1_22brb"]
+[ext_resource type="Script" path="res://Enemies/ant.gd" id="1_rf2r6"]
+[ext_resource type="Texture2D" uid="uid://bhrmtpyxu0q6x" path="res://Assets/Props Items and VFX/enemy-death 2/spritesheet.png" id="2_rb4l6"]
+[ext_resource type="PackedScene" uid="uid://dd3rumwy6yimq" path="res://Efeitos/flash_sprite.tscn" id="3_ttnse"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qene4"]
+atlas = ExtResource("2_rb4l6")
+region = Rect2(0, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_er4vl"]
+atlas = ExtResource("2_rb4l6")
+region = Rect2(28, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjyn1"]
+atlas = ExtResource("2_rb4l6")
+region = Rect2(56, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4tu8"]
+atlas = ExtResource("2_rb4l6")
+region = Rect2(84, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d07ty"]
+atlas = ExtResource("2_rb4l6")
+region = Rect2(48, 0, 8, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agdqp"]
+atlas = ExtResource("1_22brb")
+region = Rect2(0, 0, 37, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwtuh"]
+atlas = ExtResource("1_22brb")
+region = Rect2(37, 0, 37, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1eta"]
+atlas = ExtResource("1_22brb")
+region = Rect2(74, 0, 37, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vxjr"]
+atlas = ExtResource("1_22brb")
+region = Rect2(111, 0, 37, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tve1"]
+atlas = ExtResource("1_22brb")
+region = Rect2(148, 0, 37, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3wn5"]
+atlas = ExtResource("1_22brb")
+region = Rect2(185, 0, 37, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxlhv"]
+atlas = ExtResource("1_22brb")
+region = Rect2(222, 0, 37, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0hf3"]
+atlas = ExtResource("1_22brb")
+region = Rect2(259, 0, 37, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nj6cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qene4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_er4vl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjyn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4tu8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d07ty")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agdqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwtuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1eta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vxjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tve1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3wn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxlhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0hf3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40fix"]
+size = Vector2(21, 15)
+
+[node name="Ant" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_rf2r6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nj6cx")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3.5, 7.5)
+shape = SubResource("RectangleShape2D_40fix")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(-7, 0)
+target_position = Vector2(0, 30)
+collision_mask = 2
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 9
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(3.5, 7.5)
+shape = SubResource("RectangleShape2D_40fix")
+
+[node name="FlashSprite" parent="." instance=ExtResource("3_ttnse")]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3scqdtd7h8an"]
+
+[ext_resource type="Texture2D" uid="uid://b30o8sxa8dq0r" path="res://Assets/Props Items and VFX/Sunnyland items/Spritesheets/cherry.png" id="1_2g18d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b45ou"]
+atlas = ExtResource("1_2g18d")
+region = Rect2(0, 0, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flupl"]
+atlas = ExtResource("1_2g18d")
+region = Rect2(21, 0, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mapjb"]
+atlas = ExtResource("1_2g18d")
+region = Rect2(42, 0, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kl4fe"]
+atlas = ExtResource("1_2g18d")
+region = Rect2(63, 0, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i33xv"]
+atlas = ExtResource("1_2g18d")
+region = Rect2(84, 0, 21, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsb2f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b45ou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flupl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mapjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kl4fe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i33xv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kl4fe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mapjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flupl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="PlayerHeart" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_xsb2f")
+autoplay = "default"
+frame_progress = 0.0848757
